@@ -1,0 +1,16 @@
+-D
+-b 8192
+-f 1
+
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+-w /sbin/insmod -p x -k modules
+-w /sbin/rmmod -p x -k modules
+-w /sbin/modprobe -p x -k modules
+-w /etc/nftables.conf -p wa -k firewall
+-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime -k time-change
+
+-e 1

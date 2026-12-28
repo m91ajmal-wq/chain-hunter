@@ -1,0 +1,17 @@
+# Local mock staging and build artifacts
+.tmp/
+logs/
+out/
+release/
+*.raw
+*.raw.xz
+*.sha256
+*.asc
+
+# Operating system specific
+.DS_Store
+/.git/
+
+# Termux specific
+usr/
+var/

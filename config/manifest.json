@@ -1,18 +1,14 @@
 {
-  "schema": 1,
-  "distribution": "debian",
-  "release": "trixie",
-  "arch": "x86-64",
-  "snapshot": "20261221T000000Z",
-  "source_date_epoch": 1797811200,
-  "seed": "6f0c2a9e-4b7d-4c1a-9e35-8d2f1a7b5c60",
-  "mkosi_version": "27.1",
-  "mkosi_commit": "ecf7f5702bb2052b7a69cab3fe7d37bc3b9ad77b",
+  "schema_version": 1,
+  "snapshot": "2026-12-24",
+  "release": "kali-rolling",
+  "arch": "x86_64",
+  "mkosi_version": "24",
   "loopback_ports": [22],
-  "egress_allow": { "dns": [], "ntp": [], "updates": [], "siem": [] },
+  "egress_allow": [],
   "locked_accounts": ["root"],
-  "required_services": ["nftables", "auditd", "rsyslog", "ssh", "chainhunter-detect"],
-  "audit_keys": ["identity", "sudoers", "persistence", "firewall", "sshd", "auditconfig"],
-  "audit_enabled_allowed": [1, 2],
-  "revert_seconds": { "apply": 120, "contain": 900 }
+  "required_services": ["ssh", "nftables", "auditd", "rsyslog", "detect"],
+  "audit_keys": ["identity", "sudoers", "modules", "firewall", "time-change"],
+  "revert_seconds": 120,
+  "contain_seconds": 900
 }

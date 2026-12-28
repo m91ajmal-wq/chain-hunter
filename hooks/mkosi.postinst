@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="${BUILDROOT:-/}"
+SRC="${CHAINHUNTER_SRC:-/work/config}"
+
+install -d -m 0755 \
+  "$ROOT/etc/nftables" \
+  "$ROOT/etc/sysctl.d" \
+  "$ROOT/etc/audit/rules.d" \
+  "$ROOT/etc/rsyslog.d" \
+  "$ROOT/etc/ssh/sshd_config.d" \
+  "$ROOT/usr/local/lib/chainhunter" \
+  "$ROOT/var/lib/chainhunter/txn"
+
+chmod 0700 "$ROOT/var/lib/chainhunter/txn"
+
+[ -f "$SRC/nftables/base.nft" ] && install -m 0644 "$SRC/nftables/base.nft" "$ROOT/etc/nftables/base.nft"
+[ -f "$SRC/nftables/isolate.nft" ] && install -m 0644 "$SRC/nftables/isolate.nft" "$ROOT/etc/nftables/isolate.nft"
+[ -f "$SRC/sysctl/60-hardening.conf" ] && install -m 0644 "$SRC/sysctl/60-hardening.conf" "$ROOT/etc/sysctl.d/60-hardening.conf"
+[ -f "$SRC/audit/50-baseline.rules" ] && install -m 0640 "$SRC/audit/50-baseline.rules" "$ROOT/etc/audit/rules.d/50-baseline.rules"
+[ -f "$SRC/rsyslog/60-siem.conf" ] && install -m 0644 "$SRC/rsyslog/60-siem.conf" "$ROOT/etc/rsyslog.d/60-siem.conf"
+[ -f "$SRC/ssh/10-loopback.conf" ] && install -m 0644 "$SRC/ssh/10-loopback.conf" "$ROOT/etc/ssh/sshd_config.d/10-loopback.conf"
+
+rm -f "$ROOT/etc/ssh/ssh_host_"*
+rm -rf "$ROOT/root/.ssh/authorized_keys"
+
+install -d -m 0755 "$ROOT/etc/systemd/system"
+ln -sf /dev/null "$ROOT/etc/systemd/system/ssh.socket"
+ln -sf /dev/null "$ROOT/etc/systemd/system/sshd.socket"

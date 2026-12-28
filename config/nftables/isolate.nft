@@ -1,0 +1,25 @@
+#!/usr/sbin/nft -f
+
+table inet chainhunter_isolate {
+  chain input {
+    type filter hook input priority -100; policy drop;
+
+    iifname "lo" ip saddr 127.0.0.1 ip daddr 127.0.0.1 ct state established,related accept
+    iifname "lo" tcp dport 22 ip saddr 127.0.0.1 ip daddr 127.0.0.1 accept
+
+    counter drop
+  }
+
+  chain forward {
+    type filter hook forward priority -100; policy drop;
+    counter drop
+  }
+
+  chain output {
+    type filter hook output priority -100; policy drop;
+
+    oifname "lo" ip saddr 127.0.0.1 ip daddr 127.0.0.1 ct state established,related accept
+
+    counter drop
+  }
+}
