@@ -8,10 +8,11 @@ release/
 *.sha256
 *.asc
 
+# Development staging directories (not tracked in git)
+etc/
+usr/
+var/
+
 # Operating system specific
 .DS_Store
-/.git/
-
-# Termux specific
-usr/
-var/etc/
+/.git/etc/

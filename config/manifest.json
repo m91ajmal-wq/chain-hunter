@@ -10,5 +10,6 @@
   "required_services": ["ssh", "nftables", "auditd", "rsyslog", "detect"],
   "audit_keys": ["identity", "sudoers", "modules", "firewall", "time-change"],
   "revert_seconds": 120,
-  "contain_seconds": 900
+  "contain_seconds": 900,
+  "ToolsTreeSnapshot": "2026-12-24"
 }
