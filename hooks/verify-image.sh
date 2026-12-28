@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -u
+set -euo pipefail
 
 MANIFEST="config/manifest.json"
 MODE=""
