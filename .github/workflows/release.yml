@@ -1,0 +1,34 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest
+        run: jq empty config/manifest.json
+
+      - name: Build image
+        run: |
+          mkdir -p out release
+          mkosi -C config build
+
+      - name: Static verify
+        run: ./hooks/verify-image.sh --static out/rootfs
+
+      - name: Package & checksum
+        run: ./playbooks/release.sh out/chainhunter-base.raw.xz release
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
