@@ -14,4 +14,4 @@ release/
 
 # Termux specific
 usr/
-var/
+var/etc/
